@@ -128,14 +128,14 @@ export default function NewOrderPage() {
     return (
         <DashboardLayout>
             <div className="max-w-6xl mx-auto">
-                <header className="mb-12">
-                    <h1 className="text-4xl font-black tracking-tighter mb-2">New Growth Order</h1>
-                    <p className="text-gray-500 font-bold uppercase text-[10px] tracking-widest">Select your weapon for digital dominance • Dynamic Panel Sync</p>
+                <header className="mb-8 md:mb-12">
+                    <h1 className="text-3xl md:text-4xl font-black tracking-tighter mb-2">New Growth Order</h1>
+                    <p className="text-gray-500 font-bold uppercase text-[9px] md:text-[10px] tracking-widest leading-loose">Select your weapon for digital dominance • Dynamic Panel Sync</p>
                 </header>
 
-                <div className="grid lg:grid-cols-12 gap-10">
+                <div className="grid lg:grid-cols-12 gap-8 md:gap-10">
                     <div className="lg:col-span-8 space-y-8">
-                        <div className="bg-[#121217] rounded-[2.5rem] p-10 border border-white/5 relative overflow-hidden">
+                        <div className="bg-[#121217] rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-10 border border-white/5 relative overflow-hidden">
                             {orderId && (
                                 <motion.div
                                     initial={{ opacity: 0 }}
@@ -163,7 +163,7 @@ export default function NewOrderPage() {
                                 <form onSubmit={handlePlaceOrder} className="space-y-8">
                                     <div className="space-y-4">
                                         <label className="text-[10px] font-black uppercase tracking-widest text-indigo-500">Category</label>
-                                        <div className="grid grid-cols-3 gap-4">
+                                        <div className="grid grid-cols-3 gap-2 md:gap-4">
                                             {["Followers", "Likes", "Views"].map((cat) => {
                                                 const Icon = cat === "Followers" ? Users : cat === "Likes" ? Heart : Play;
                                                 return (
@@ -172,14 +172,14 @@ export default function NewOrderPage() {
                                                         type="button"
                                                         onClick={() => setActiveCategory(cat)}
                                                         className={cn(
-                                                            "flex flex-col items-center gap-3 p-6 rounded-2xl border transition-all",
+                                                            "flex flex-col items-center gap-2 md:gap-3 p-4 md:p-6 rounded-2xl border transition-all",
                                                             activeCategory === cat
                                                                 ? "bg-indigo-600/10 border-indigo-500 text-white"
                                                                 : "bg-black border-white/5 text-gray-500 hover:border-white/10"
                                                         )}
                                                     >
-                                                        <Icon className="h-6 w-6" />
-                                                        <span className="text-[8px] font-black uppercase tracking-widest text-center">{cat}</span>
+                                                        <Icon className="h-4 w-4 md:h-6 md:h-6" />
+                                                        <span className="text-[7px] md:text-[8px] font-black uppercase tracking-widest text-center">{cat}</span>
                                                     </button>
                                                 );
                                             })}
@@ -187,16 +187,16 @@ export default function NewOrderPage() {
                                     </div>
 
                                     <div className="space-y-4">
-                                        <div className="flex justify-between items-end">
+                                        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 md:gap-0">
                                             <label className="text-[10px] font-black uppercase tracking-widest text-indigo-500">Select Service Variant</label>
-                                            <div className="relative w-40">
+                                            <div className="relative w-full md:w-40">
                                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3 w-3 text-gray-600" />
                                                 <input
                                                     type="text"
                                                     value={searchTerm}
                                                     onChange={(e) => setSearchTerm(e.target.value)}
                                                     placeholder="Search..."
-                                                    className="w-full bg-black border border-white/5 rounded-full py-1.5 pl-8 pr-4 text-[10px] focus:border-indigo-500 outline-none"
+                                                    className="w-full bg-black border border-white/5 rounded-full py-2 md:py-1.5 pl-8 pr-4 text-[10px] focus:border-indigo-500 outline-none"
                                                 />
                                             </div>
                                         </div>
@@ -237,7 +237,7 @@ export default function NewOrderPage() {
                                         </div>
                                     </div>
 
-                                    <div className="grid md:grid-cols-2 gap-8">
+                                    <div className="grid md:grid-cols-2 gap-4 md:gap-8">
                                         <div className="space-y-4">
                                             <label className="text-[10px] font-black uppercase tracking-widest text-indigo-500">Budget (INR)</label>
                                             <div className="relative">
@@ -247,15 +247,15 @@ export default function NewOrderPage() {
                                                     required
                                                     value={amount}
                                                     onChange={(e) => setAmount(e.target.value)}
-                                                    className="w-full bg-black border border-white/10 rounded-2xl py-6 pl-12 px-6 text-3xl font-black tracking-tighter focus:border-indigo-500 transition-all outline-none"
+                                                    className="w-full bg-black border border-white/10 rounded-2xl py-5 md:py-6 pl-12 px-6 text-2xl md:text-3xl font-black tracking-tighter focus:border-indigo-500 transition-all outline-none"
                                                 />
                                             </div>
                                         </div>
 
-                                        <div className="p-8 bg-indigo-600/10 border border-indigo-500 rounded-3xl text-center flex flex-col justify-center">
-                                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400 mb-1">Estimated Growth</p>
-                                            <p className="text-4xl font-black tracking-tighter">{totalUnits.toLocaleString()}</p>
-                                            <p className="text-[9px] font-black uppercase tracking-[0.2em] text-indigo-400 mt-1">{activeCategory}</p>
+                                        <div className="p-6 md:p-8 bg-indigo-600/10 border border-indigo-500 rounded-[2rem] md:rounded-3xl text-center flex flex-col justify-center">
+                                            <p className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400 mb-1">Estimated Growth</p>
+                                            <p className="text-3xl md:text-4xl font-black tracking-tighter">{totalUnits.toLocaleString()}</p>
+                                            <p className="text-[8px] md:text-[9px] font-black uppercase tracking-[0.2em] text-indigo-400 mt-1">{activeCategory}</p>
                                         </div>
                                     </div>
 

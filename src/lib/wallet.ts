@@ -26,7 +26,7 @@ export async function getWallet(email: string) {
     const data: WalletData = JSON.parse(fs.readFileSync(WALLET_FILE, "utf8"));
 
     if (!data[email]) {
-        data[email] = { balance: 500, totalDeposited: 0, totalSpent: 0 };
+        data[email] = { balance: 0, totalDeposited: 0, totalSpent: 0 };
         fs.writeFileSync(WALLET_FILE, JSON.stringify(data, null, 2), "utf8");
     }
 

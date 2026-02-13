@@ -13,7 +13,10 @@ const handler = NextAuth({
     },
     callbacks: {
         async session({ session, token }) {
-            // Add user ID or custom fields if needed
+            const adminEmail = process.env.ADMIN_EMAIL || "13piyushprajapati15@gmail.com";
+            if (session.user) {
+                (session.user as any).isAdmin = session.user.email === adminEmail;
+            }
             return session;
         },
     },

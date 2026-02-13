@@ -14,31 +14,49 @@ const stats = [
 ];
 
 export default function DashboardPage() {
+    const [isAdmin, setIsAdmin] = useState(false);
+    const [adminStats, setAdminStats] = useState({ totalProfit: 0 });
     const [orders, setOrders] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchOrders = async () => {
+        const fetchDashboardData = async () => {
             try {
+                // Fetch User Orders
                 const res = await fetch("/api/orders");
                 const data = await res.json();
                 if (Array.isArray(data)) setOrders(data);
+
+                // Get session to check for isAdmin flag
+                const userRes = await fetch("/api/auth/session");
+                const session = await userRes.json();
+
+                if (session?.user?.isAdmin) {
+                    setIsAdmin(true);
+                    const adminRes = await fetch("/api/admin/stats");
+                    const adminData = await adminRes.json();
+                    if (!adminData.error) setAdminStats(adminData);
+                }
             } catch (err) {
                 console.error("Failed to fetch dashboard data");
             } finally {
                 setIsLoading(false);
             }
         };
-        fetchOrders();
+        fetchDashboardData();
     }, []);
 
     const totalGrowth = orders.reduce((acc, current) => acc + (current.quantity || 0), 0);
 
-    const stats = [
+    const baseStats = [
         { label: "Total Orders", value: orders.length.toString(), icon: Package, color: "text-blue-500" },
         { label: "Total Growth", value: totalGrowth.toLocaleString(), icon: TrendingUp, color: "text-green-500" },
         { label: "Account Score", value: "100%", icon: Zap, color: "text-indigo-500" },
     ];
+
+    const stats = isAdmin
+        ? [...baseStats, { label: "Total Earnings", value: `₹${adminStats.totalProfit.toLocaleString()}`, icon: TrendingUp, color: "text-green-400" }]
+        : baseStats;
 
     return (
         <DashboardLayout>

@@ -18,9 +18,9 @@ export default function SignupPage() {
         e.preventDefault();
         setLoading(true);
         setTimeout(() => {
-            localStorage.setItem("myfame_user", JSON.stringify({ name, email }));
-            if (!localStorage.getItem("myfame_balance")) {
-                localStorage.setItem("myfame_balance", "500");
+            localStorage.setItem("piyushvirallab_user", JSON.stringify({ name, email }));
+            if (!localStorage.getItem("piyushvirallab_balance")) {
+                localStorage.setItem("piyushvirallab_balance", "500");
             }
             router.push("/dashboard");
         }, 1500);
@@ -29,9 +29,9 @@ export default function SignupPage() {
     const handleGoogleLogin = () => {
         setShowGoogleMock(true);
         setTimeout(() => {
-            localStorage.setItem("myfame_user", JSON.stringify({ name: "Google User", email: "user@gmail.com" }));
-            if (!localStorage.getItem("myfame_balance")) {
-                localStorage.setItem("myfame_balance", "500");
+            localStorage.setItem("piyushvirallab_user", JSON.stringify({ name: "Google User", email: "user@gmail.com" }));
+            if (!localStorage.getItem("piyushvirallab_balance")) {
+                localStorage.setItem("piyushvirallab_balance", "500");
             }
             router.push("/dashboard");
         }, 2000);
@@ -52,7 +52,7 @@ export default function SignupPage() {
                         <div className="bg-indigo-600 p-2 rounded-lg">
                             <Zap className="h-5 w-5 text-white fill-current" />
                         </div>
-                        <span className="font-black text-2xl tracking-tighter uppercase">MYFAME</span>
+                        <span className="font-black text-2xl tracking-tighter uppercase">PIYUSH VIRAL LAB</span>
                     </Link>
                     <h1 className="text-3xl font-black tracking-tight mb-2">Create Account</h1>
                     <p className="text-gray-500 font-bold uppercase text-[10px] tracking-widest">Start your journey to digital dominance</p>
@@ -164,7 +164,7 @@ export default function SignupPage() {
                                 </svg>
                             </div>
                             <h2 className="text-xl font-bold text-center mb-2">Choose an account</h2>
-                            <p className="text-gray-500 text-sm text-center mb-6">to continue to <span className="font-bold">MyFame</span></p>
+                            <p className="text-gray-500 text-sm text-center mb-6">to continue to <span className="font-bold">Piyush Viral Lab</span></p>
 
                             <div className="space-y-2">
                                 <div className="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors border border-gray-100">
@@ -180,7 +180,7 @@ export default function SignupPage() {
                             </div>
 
                             <div className="mt-8 text-[11px] text-gray-500 leading-relaxed">
-                                To continue, Google will share your name, email address, language preference, and profile picture with MyFame.
+                                To continue, Google will share your name, email address, language preference, and profile picture with Piyush Viral Lab.
                             </div>
                         </motion.div>
                     </motion.div>

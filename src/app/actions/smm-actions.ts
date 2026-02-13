@@ -1,7 +1,7 @@
 "use server";
 
 import { SMMClient } from "@/lib/smm";
-import { addOrderToHistory, OrderRecord, updateOrderStatus } from "@/lib/orders";
+import { addOrderToHistory, OrderRecord, updateOrderStatus, updateOrderStatusExtended } from "@/lib/orders";
 import { getServerSession } from "next-auth/next";
 
 const PANEL_URL = process.env.SMM_PANEL_URL || "https://example-panel.com/api/v2";
@@ -74,10 +74,12 @@ export async function saveOrderHistory(orderData: Omit<OrderRecord, "email" | "c
     if (!session?.user?.email) return { success: false, error: "Unauthorized" };
 
     try {
+        const profit = Number((orderData.amount * 0.4).toFixed(2));
         await addOrderToHistory({
             ...orderData,
             email: session.user.email,
             status: "Processing",
+            profit: profit,
             createdAt: new Date().toISOString(),
         });
         return { success: true };
@@ -105,7 +107,15 @@ export async function syncOrderStatus(orderId: number) {
             };
 
             const displayStatus = statusMap[result.status] || result.status;
-            await updateOrderStatus(session.user.email, orderId, displayStatus);
+
+            // Map SMM detailed fields
+            const smmDetails = {
+                charge: result.charge ? parseFloat(result.charge) : undefined,
+                startCount: result.start_count ? parseInt(result.start_count) : undefined,
+                remains: result.remains ? parseInt(result.remains) : undefined,
+            };
+
+            await updateOrderStatusExtended(session.user.email, orderId, displayStatus, smmDetails);
             return { success: true, status: displayStatus };
         }
         return { success: false, error: result.error || "Status check failed" };

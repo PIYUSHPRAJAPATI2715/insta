@@ -16,6 +16,7 @@ import {
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSession } from "next-auth/react";
 
 const sidebarLinks = [
     { label: "Dashboard", href: "/dashboard", icon: BarChart3 },
@@ -28,12 +29,19 @@ const sidebarLinks = [
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
     const router = useRouter();
     const pathname = usePathname();
+    const { data: session, status: sessionStatus } = useSession();
     const [user, setUser] = useState<any>(null);
     const [balance, setBalance] = useState<number | null>(null);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     useEffect(() => {
         const fetchBalance = async () => {
+            const userData = localStorage.getItem("piyushvirallab_user");
+            const sessionEmail = session?.user?.email;
+            const effectiveEmail = userData ? JSON.parse(userData).email : sessionEmail;
+
+            if (!effectiveEmail) return;
+
             try {
                 const res = await fetch("/api/wallet");
                 const data = await res.json();
@@ -44,42 +52,74 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         };
         fetchBalance();
 
-        // Listen for balance updates (optional optimization)
         const interval = setInterval(fetchBalance, 10000);
         return () => clearInterval(interval);
-    }, []);
+    }, [session]);
 
     useEffect(() => {
-        const userData = localStorage.getItem("myfame_user");
-        // const balanceData = localStorage.getItem("myfame_balance"); // Removed as balance is now fetched from API
+        const userData = localStorage.getItem("piyushvirallab_user");
 
-        if (!userData) {
+        // Finalized Auth State
+        const hasSession = sessionStatus === "authenticated";
+        const hasLocalStorage = !!userData;
+
+        if (sessionStatus === "loading") return;
+
+        if (!hasSession && !hasLocalStorage) {
             router.push("/auth/login");
-        } else {
-            setUser(JSON.parse(userData));
+            return;
         }
-    }, [router, pathname]);
+
+        // Sync session to localStorage if missing (legacy support)
+        if (hasSession && !hasLocalStorage && session?.user) {
+            const newUser = {
+                email: session.user.email,
+                name: session.user.name,
+                image: session.user.image
+            };
+            localStorage.setItem("piyushvirallab_user", JSON.stringify(newUser));
+            setUser(newUser);
+        } else if (hasLocalStorage) {
+            setUser(JSON.parse(userData!));
+        }
+    }, [sessionStatus, session, router, pathname]);
 
     const handleLogout = () => {
-        localStorage.removeItem("myfame_user");
-        router.push("/auth/login");
+        localStorage.removeItem("piyushvirallab_user");
+        // Also sign out from next-auth if used
+        if (sessionStatus === "authenticated") {
+            router.push("/api/auth/signout");
+        } else {
+            router.push("/auth/login");
+        }
     };
 
-    if (!user) return null;
+    if (sessionStatus === "loading" || (!user && sessionStatus !== "unauthenticated")) return (
+        <div className="min-h-screen bg-[#09090b] flex items-center justify-center">
+            <div className="h-10 w-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+        </div>
+    );
+
+    if (!user && !session) return null;
 
     return (
         <div className="min-h-screen bg-[#09090b] text-white flex">
             {/* Mobile Bar */}
-            <div className="lg:hidden fixed top-0 w-full h-16 bg-[#0c0c0e] border-b border-white/5 z-50 flex items-center justify-between px-6">
+            <div className="lg:hidden fixed top-0 w-full h-16 bg-[#0c0c0e]/80 backdrop-blur-md border-b border-white/5 z-50 flex items-center justify-between px-6">
                 <Link href="/dashboard" className="flex items-center gap-2">
                     <div className="bg-indigo-600 p-1.5 rounded-lg">
                         <Zap className="h-4 w-4 text-white fill-current" />
                     </div>
-                    <span className="font-black text-xl tracking-tighter">MYFAME</span>
+                    <span className="font-black text-xl tracking-tighter">PIYUSH VIRAL LAB</span>
                 </Link>
-                <button onClick={() => setIsSidebarOpen(true)}>
-                    <Menu className="h-6 w-6 text-gray-400" />
-                </button>
+                <div className="flex items-center gap-4">
+                    <div className="h-8 w-8 rounded-full bg-indigo-600/20 border border-indigo-500/20 flex items-center justify-center">
+                        <User className="h-4 w-4 text-indigo-400" />
+                    </div>
+                    <button onClick={() => setIsSidebarOpen(true)}>
+                        <Menu className="h-6 w-6 text-gray-400" />
+                    </button>
+                </div>
             </div>
 
             {/* Sidebar Desktop */}
@@ -89,7 +129,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                         <div className="bg-indigo-600 p-2 rounded-lg">
                             <Zap className="h-5 w-5 text-white fill-current" />
                         </div>
-                        <span className="font-black text-2xl tracking-tighter">MYFAME</span>
+                        <span className="font-black text-2xl tracking-tighter">PIYUSH VIRAL LAB</span>
                     </Link>
 
                     <div className="bg-gradient-to-br from-indigo-600/20 to-blue-600/10 rounded-2xl p-6 border border-indigo-500/20 mb-10">
@@ -151,7 +191,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                                         <div className="bg-indigo-600 p-1.5 rounded-lg">
                                             <Zap className="h-4 w-4 text-white fill-current" />
                                         </div>
-                                        <span className="font-black text-xl tracking-tighter">MYFAME</span>
+                                        <span className="font-black text-xl tracking-tighter">PIYUSH VIRAL LAB</span>
                                     </div>
                                     <button onClick={() => setIsSidebarOpen(false)}><X className="h-6 w-6 text-gray-500" /></button>
                                 </div>

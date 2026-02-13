@@ -26,7 +26,7 @@ export default function LoginPage() {
         setLoading(true);
         // Simulation: For email login, we still use mock for now
         setTimeout(() => {
-            localStorage.setItem("myfame_user", JSON.stringify({ email }));
+            localStorage.setItem("piyushvirallab_user", JSON.stringify({ email }));
             router.push("/dashboard");
         }, 1000);
     };
@@ -58,7 +58,7 @@ export default function LoginPage() {
                         <div className="bg-indigo-600 p-2 rounded-lg">
                             <Zap className="h-5 w-5 text-white fill-current" />
                         </div>
-                        <span className="font-black text-2xl tracking-tighter uppercase">MYFAME</span>
+                        <span className="font-black text-2xl tracking-tighter uppercase">PIYUSH VIRAL LAB</span>
                     </Link>
                     <h1 className="text-3xl font-black tracking-tight mb-2">Welcome Back</h1>
                     <p className="text-gray-500 font-bold uppercase text-[10px] tracking-widest">Access your fame dashboard</p>
@@ -126,7 +126,7 @@ export default function LoginPage() {
 
                 <div className="mt-10 text-center">
                     <p className="text-gray-500 text-xs font-bold uppercase tracking-widest">
-                        New to MyFame? <Link href="/auth/signup" className="text-indigo-500 hover:underline">Create Account</Link>
+                        New to Piyush Viral Lab? <Link href="/auth/signup" className="text-indigo-500 hover:underline">Create Account</Link>
                     </p>
                 </div>
             </motion.div>

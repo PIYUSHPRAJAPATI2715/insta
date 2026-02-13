@@ -1,7 +1,22 @@
 {
   "13piyushprajapati15@gmail.com": {
     "balance": 5,
-    "totalDeposited": 20,
-    "totalSpent": 15
+    "totalDeposited": 30,
+    "totalSpent": 25
+  },
+  "13prajapatipiyush15@gmail.com": {
+    "balance": 0,
+    "totalDeposited": 10,
+    "totalSpent": 10
+  },
+  "deveneoxys@gmail.com": {
+    "balance": 0,
+    "totalDeposited": 0,
+    "totalSpent": 0
+  },
+  "sidhivinayakeventsjaipur@gmail.com": {
+    "balance": 0,
+    "totalDeposited": 0,
+    "totalSpent": 0
   }
 }

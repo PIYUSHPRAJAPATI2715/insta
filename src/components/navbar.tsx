@@ -15,7 +15,7 @@ export function Navbar() {
                         <div className="bg-indigo-600 p-2 rounded-lg">
                             <Zap className="h-5 w-5 text-white fill-current" />
                         </div>
-                        <span className="font-black text-2xl tracking-tighter">MYFAME</span>
+                        <span className="font-black text-xl md:text-2xl tracking-tighter">PIYUSH VIRAL LAB</span>
                     </Link>
 
                     <div className="flex items-center gap-4">
